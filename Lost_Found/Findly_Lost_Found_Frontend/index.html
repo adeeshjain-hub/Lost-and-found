@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Findly — Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Findly home">
+        <span class="brand-mark"><i class="icon">⌕</i></span>
+        <span>findly<span class="brand-dot">.</span><small>LOST & FOUND</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="browse"><span>⌕</span> Browse items <b class="nav-count" id="itemCount">0</b></button>
+        <button class="nav-link" data-page="report"><span>＋</span> Report an item</button>
+        <button class="nav-link" data-page="claims"><span>◇</span> My claims</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Lost something?</strong>
+          <p>Every item has a story. Let's help it find its way home.</p>
+          <button class="text-button" data-go="report">Report an item <span>→</span></button>
+        </div>
+        <div class="profile">
+          <div class="avatar">G</div>
+          <div class="profile-copy"><strong>Guest user</strong><small>Welcome to Findly</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions">
+          <label class="theme-control" title="Choose appearance">
+            <span class="theme-symbol">◐</span>
+            <select id="themeSelect" aria-label="Color theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <button class="icon-button" id="quickReport" aria-label="Report item">＋</button>
+          <div class="top-avatar">G</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY CARES</div>
+            <h1>Good things happen<br><span>when we help each other.</span></h1>
+            <p class="intro">A little help can make someone's day. Find a lost belonging or help return one to its owner.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-circle"><span>⌕</span></div><div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div><div class="art-pill">REUNITED WITH CARE</div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">⌕</span><span class="stat-trend">COMMUNITY</span></div><strong id="statTotal">0</strong><span class="stat-label">Items reported</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">◎</span><span class="stat-trend">NEEDS HELP</span></div><strong id="statLost">0</strong><span class="stat-label">Lost items</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✧</span><span class="stat-trend">FOUND BY YOU</span></div><strong id="statFound">0</strong><span class="stat-label">Found items</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◇</span><span class="stat-trend">IN PROGRESS</span></div><strong id="statClaims">0</strong><span class="stat-label">Active claims</span></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">TAKE A LOOK</div><h2>Recently reported</h2><p class="section-sub">The latest items shared by your community.</p></div><button class="outline-button" data-go="browse">View all items <span>→</span></button></div>
+        <div class="item-grid" id="recentGrid"></div>
+        <div class="bottom-cta"><div><span class="cta-kicker">BE SOMEONE'S GOOD NEWS</span><h3>Found something that isn't yours?</h3><p>One small action could mean a lot to someone.</p></div><button class="primary-button" data-go="report" data-type="found">Report a found item <span>→</span></button></div>
+      </section>
+
+      <section class="page" id="page-browse">
+        <div class="page-heading"><div><div class="eyebrow">COMMUNITY DIRECTORY</div><h1>Browse items</h1><p class="intro">Search through reported belongings and help reunite them with their owners.</p></div><button class="primary-button" data-go="report">＋ Report item</button></div>
+        <div class="filter-bar">
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by item, color, category or location..."></div>
+          <select id="typeFilter" class="filter-select"><option value="all">All items</option><option value="lost">Lost items</option><option value="found">Found items</option></select>
+          <select id="categoryFilter" class="filter-select"><option value="all">All categories</option><option>Electronics</option><option>Accessories</option><option>Documents</option><option>Clothing</option><option>Other</option></select>
+        </div>
+        <div class="results-line"><span id="resultsCount">0 items</span><span>Recently reported first</span></div>
+        <div class="item-grid" id="browseGrid"></div>
+        <div class="empty-state hidden" id="emptyBrowse"><div>⌕</div><h3>No matching items</h3><p>Try another keyword or change your filters.</p><button class="outline-button" id="clearFilters">Clear filters</button></div>
+      </section>
+
+      <section class="page" id="page-report">
+        <div class="page-heading"><div><div class="eyebrow">HELP YOUR COMMUNITY</div><h1>Report an item</h1><p class="intro">Share a few details so the right person can find it.</p></div></div>
+        <div class="form-layout">
+          <form class="form-card" id="reportForm">
+            <div class="form-section-title"><span class="step-number">01</span><div><h3>What are you reporting?</h3><p>Choose whether the item is missing or has been found.</p></div></div>
+            <div class="type-choice">
+              <label class="choice-card selected" id="lostChoice"><input type="radio" name="type" value="lost" checked><span class="choice-emoji">⌕</span><span><b>I've lost an item</b><small>Help me find something</small></span><i>✓</i></label>
+              <label class="choice-card" id="foundChoice"><input type="radio" name="type" value="found"><span class="choice-emoji">✧</span><span><b>I've found an item</b><small>Help me find its owner</small></span><i>✓</i></label>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-section-title"><span class="step-number">02</span><div><h3>Item details</h3><p>The more details you add, the easier it is to identify.</p></div></div>
+            <div class="field-grid">
+              <label class="field full"><span>Item name <em>*</em></span><input name="itemName" required maxlength="70" placeholder="e.g. Black wireless headphones"></label>
+              <label class="field"><span>Category <em>*</em></span><select name="category" required><option value="">Choose category</option><option>Electronics</option><option>Accessories</option><option>Documents</option><option>Clothing</option><option>Keys</option><option>Bags</option><option>Other</option></select></label>
+              <label class="field"><span>Color</span><input name="color" placeholder="e.g. Black"></label>
+              <label class="field full"><span>Description <em>*</em></span><textarea name="description" required rows="4" maxlength="500" placeholder="Describe the item, brand, identifying marks or other useful details..."></textarea><small class="field-hint">Avoid sharing sensitive personal information publicly.</small></label>
+              <label class="field full"><span>Location <em>*</em></span><input name="location" required maxlength="120" placeholder="Where was it lost or found?"></label>
+              <label class="field"><span>Your name <em>*</em></span><input name="userName" required placeholder="Your full name"></label>
+              <label class="field"><span>Email address <em>*</em></span><input name="email" type="email" required placeholder="you@example.com"></label>
+              <label class="field full"><span>Phone number</span><input name="phone" type="tel" placeholder="Optional contact number"></label>
+            </div>
+            <div class="form-actions"><span class="required-note"><em>*</em> Required fields</span><button class="primary-button" type="submit">Submit report <span>→</span></button></div>
+          </form>
+          <aside class="form-aside"><div class="aside-illustration">✦</div><h3>A few details make<br> a big difference.</h3><p>Your report helps build a more thoughtful, connected community.</p><ul><li><span>✓</span> Be specific about the item</li><li><span>✓</span> Add a clear location</li><li><span>✓</span> Keep private details safe</li></ul><div class="privacy-note"><span>▣</span><p><b>Your privacy matters</b><br>Only share contact details you're comfortable providing.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-claims">
+        <div class="page-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h1>My claims</h1><p class="intro">Keep track of items you've requested to claim.</p></div></div>
+        <div class="claims-card"><div class="claims-head"><div><h3>Claim requests</h3><p>Requests submitted from this browser.</p></div><span class="status-pill pending">● Pending review</span></div><div id="claimsList"></div></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 Findly Community</span><span>Made with <b>♥</b> to bring things home.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-icon">◇</div><div class="eyebrow">ITEM OWNERSHIP</div><h2 id="claimTitle">Claim this item</h2><p class="modal-copy" id="claimItemName">Tell us how you can identify this item.</p>
+      <form id="claimForm"><input type="hidden" name="itemId"><label class="field"><span>Your name <em>*</em></span><input name="claimant" required placeholder="Your name"></label><label class="field"><span>Email address <em>*</em></span><input name="claimEmail" type="email" required placeholder="you@example.com"></label><label class="field"><span>Proof of ownership <em>*</em></span><textarea name="proof" rows="4" required placeholder="Describe a unique feature, contents, or proof that helps verify it's yours..."></textarea></label><button class="primary-button full-button" type="submit">Send claim request <span>→</span></button></form>
+      <p class="modal-footnote">Please don't include passwords, ID numbers or other sensitive information.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
