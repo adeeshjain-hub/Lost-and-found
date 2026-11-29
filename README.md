@@ -149,9 +149,9 @@ The main objective of this project is to develop a simple and organized system t
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Adeesh Jain**
 
-GitHub: [Your GitHub Profile](https://github.com/YOUR-USERNAME)
+GitHub: [adeeshjain-hub](https://github.com/adeeshjain-hub)
 
 ---
 
